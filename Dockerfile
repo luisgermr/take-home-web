@@ -6,7 +6,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.29-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 # API_HOST_PORT selects the backend, e.g. api-nest:3000 or api-fastapi:8000
 ENV API_HOST_PORT=api:3000
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
