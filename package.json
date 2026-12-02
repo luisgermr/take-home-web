@@ -33,6 +33,8 @@
     "@angular/compiler-cli": "^21.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@emnapi/core": "^1.11.3",
+    "@emnapi/runtime": "^1.11.3",
     "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^4.1.12",
     "angular-eslint": "21.4.0",
