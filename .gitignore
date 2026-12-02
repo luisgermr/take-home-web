@@ -45,3 +45,7 @@ Thumbs.db
 
 # Local environment
 .env
+
+# Vercel CLI
+.vercel
+.env*.local
