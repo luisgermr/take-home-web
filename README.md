@@ -22,6 +22,15 @@ npm ci
 npm start                         # http://localhost:4200, /api proxied to API_TARGET
 ```
 
+With Docker (nginx serves the build and proxies `/api` to `API_HOST_PORT`), against an API running
+on the host:
+
+```bash
+docker build -t take-home-web .
+docker run --rm -p 8080:80 -e API_HOST_PORT=host.docker.internal:3000 take-home-web
+# http://localhost:8080 (use :8000 for the FastAPI backend)
+```
+
 ## Architecture
 
 ```
