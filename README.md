@@ -9,6 +9,8 @@
 ![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white)
 ![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?logo=prettier&logoColor=white)
 
+**Live demo:** https://take-home-web-sigma.vercel.app (backed by the [NestJS API](https://take-home-api-nest.vercel.app/docs))
+
 Front-end template for take-home challenges: Angular 21 with standalone components, signals,
 OnPush and zoneless change detection, and the built-in control flow. Works with either backend:
 [take-home-api-nest](https://github.com/luisgermr/take-home-api-nest) or
@@ -79,8 +81,10 @@ src/app/
 - **Versioning**: [Conventional Commits](https://www.conventionalcommits.org). release-please keeps a
   release PR with CHANGELOG and SemVer bump; merging it tags `vX.Y.Z`, creates the GitHub release
   and pushes `ghcr.io/luisgermr/take-home-web:X.Y.Z`.
-- **Deployment**: static build served by nginx in Docker (`API_HOST_PORT=api-host:3000`). Target
-  platform: Vercel (not configured yet).
+- **Deployment (Vercel)**: Angular preset with Git integration (production on `main`, preview per
+  PR). `vercel.json` rewrites `/api/*` to the API's production URL (same origin, no CORS) and falls
+  back to `index.html` for client routes. Previews also call the production API.
+- **Docker**: static build served by nginx (`API_HOST_PORT=api-host:3000`) for any container host.
 
 ## Contributing
 
