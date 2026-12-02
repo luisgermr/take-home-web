@@ -1,0 +1,14 @@
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+
+  # Same-origin API: the browser calls /api and nginx forwards it to the chosen backend.
+  location /api/ {
+    proxy_pass http://${API_HOST_PORT};
+  }
+
+  # SPA fallback for client-side routes.
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
