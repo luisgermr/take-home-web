@@ -73,6 +73,13 @@ src/app/
 - **Deployment**: static build served by nginx in Docker (`API_HOST_PORT=api-host:3000`). Target
   platform: Vercel (not configured yet).
 
+## Contributing
+
+- Git hooks are installed by `npm ci` (husky): **pre-commit** runs lint-staged (ESLint + Prettier on
+  staged files) and **commit-msg** runs commitlint ([Conventional Commits](https://www.conventionalcommits.org)).
+- `main` is protected: changes go through a PR with green CI (quality, Docker build and commitlint).
+- Dependabot opens weekly grouped updates for npm, GitHub Actions and Docker.
+
 ## Configuration
 
 | Variable        | Where             | Example                 |
