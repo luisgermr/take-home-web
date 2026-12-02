@@ -107,5 +107,6 @@ src/app/
 - Angular 21, not 22: Angular 22 needs Node ≥ 24.15. Update with `ng update` after upgrading Node.
 - Promise-based API adapter (`firstValueFrom`): simple request/response calls; use RxJS streams when
   the challenge needs cancellation or live updates.
-- npm lockfile: if `npm ci` fails on Linux with `Missing: … from lock file`, regenerate it from
-  scratch (`rm -rf node_modules package-lock.json && npm install`).
+- npm lockfile: `@emnapi/core` and `@emnapi/runtime` are optional peers of a build tool that npm
+  sometimes drops from the lock (then `npm ci` fails with `Missing: … from lock file`). They are
+  declared as devDependencies so every lockfile, including Dependabot's, keeps them.
